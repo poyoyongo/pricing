@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precios de Diseño Web — 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --cream: #ede7d9;
+    --gold: #b8955a;
+    --gold-light: #d4b07a;
+    --muted: #7a7060;
+    --rule: #c8bfaa;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 20px;
+    padding-bottom: 32px;
+    border-bottom: 1.5px solid var(--rule);
+    margin-bottom: 48px;
+  }
+
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-meta {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .header-meta strong {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  /* INTRO */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 52px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .intro p {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.75;
+  }
+
+  .intro-highlight {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .intro-highlight strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  /* PACKAGES */
+  .packages {
+    margin-bottom: 52px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .packages h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .pkg {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 28px 24px;
+    position: relative;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pkg.featured {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+  }
+
+  .pkg.featured .pkg-label,
+  .pkg.featured .pkg-desc,
+  .pkg.featured li { color: #ccc; }
+
+  .pkg-badge {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .pkg-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .pkg-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .pkg-price {
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--gold-light);
+    margin: 12px 0 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .pkg.featured .pkg-price { color: var(--gold-light); }
+
+  .pkg-price sup {
+    font-size: 16px;
+    vertical-align: super;
+  }
+
+  .pkg-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .pkg ul {
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #444;
+  }
+
+  .pkg.featured ul { color: #ccc; }
+
+  .pkg ul li::before {
+    content: '— ';
+    color: var(--gold);
+  }
+
+  /* MAINTENANCE */
+  .maintenance {
+    margin-bottom: 52px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .maintenance h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+
+  .maint-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .maint-table thead tr {
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .maint-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0 16px 12px 0;
+    color: var(--muted);
+  }
+
+  .maint-table th:last-child { text-align: right; padding-right: 0; }
+
+  .maint-table td {
+    padding: 14px 16px 14px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    color: #333;
+  }
+
+  .maint-table td:last-child {
+    text-align: right;
+    padding-right: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .maint-table td strong {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+
+  .maint-table td small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .recurring-note {
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+    padding-left: 12px;
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ADDONS */
+  .addons {
+    margin-bottom: 52px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .addons h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+
+  .addons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .addon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--cream);
+    font-size: 13.5px;
+  }
+
+  .addon span { color: #333; }
+
+  .addon strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--ink);
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+
+  /* FOOTER */
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .footer-copy a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .footer-cta {
+    text-align: right;
+  }
+
+  .footer-cta p {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .footer-cta .cta-link {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 2px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 48px 0;
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 40px 24px 60px; }
+    .header { grid-template-columns: 1fr; }
+    .header-meta { text-align: left; }
+    .intro { grid-template-columns: 1fr; gap: 20px; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .addons-grid { grid-template-columns: 1fr; }
+    .footer { grid-template-columns: 1fr; }
+    .footer-cta { text-align: left; }
+    .header h1 { font-size: 32px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 30px; }
+    .packages-grid {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .pkg {
+      flex: 1;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: visible;
+      min-height: 0;
+    }
+    .packages {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .pkg ul {
+      font-size: 11px;
+      line-height: 1.7;
+    }
+    .pkg-price { font-size: 26px; }
+    .pkg-name { font-size: 18px; }
+    .pkg-desc { font-size: 11px; }
+    .intro { break-inside: avoid; }
+    .maintenance { break-inside: avoid; }
+    .addons { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="brand">Paolo La Vattiata</div>
+      <h1>Precios y <em>Servicios</em><br>Guía 2026</h1>
+    </div>
+    <div class="header-meta">
+      <strong>Vigente hasta</strong>
+      Diciembre 2026<br>
+      Todos los precios en MXN<br>
+      Cotizaciones personalizadas disponibles
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>Diseño páginas web para restaurantes y negocios locales que quieren verse profesionales sin pagar precios de agencia. Cada sitio se construye a la medida, con atención al detalle y entrega rápida.</p>
+    <div class="intro-highlight">
+      <strong>Calidad boutique.<br>Precios claros.</strong>
+      Sin sorpresas ni letras chiquitas. El precio que ves es el que pagas, con opción de ajustar cada proyecto a lo que realmente necesitas.
+    </div>
+  </div>
+
+  <!-- PACKAGES -->
+  <div class="packages">
+    <div class="section-label">Paquetes de Sitio Web</div>
+    <h2>Elige tu proyecto</h2>
+    <div class="packages-grid">
+
+      <div class="pkg">
+        <div class="pkg-label">Básico</div>
+        <div class="pkg-name">Sencillo</div>
+        <div class="pkg-price"><sup>$</sup>1,700</div>
+        <div class="pkg-desc">Tú me pasas el menú, fotos y textos. Ideal para negocios que solo necesitan presencia en línea.</div>
+        <ul>
+          <li>3 a 4 páginas a la medida</li>
+          <li>Diseño adaptado a celular</li>
+          <li>Botón directo a WhatsApp</li>
+          <li>Ubicación con Google Maps</li>
+          <li>Enlaces a redes sociales</li>
+          <li>2 rondas de ajustes</li>
+          <li>Entrega en 5 días hábiles</li>
+        </ul>
+      </div>
+
+      <div class="pkg featured">
+        <div class="pkg-badge">El más pedido</div>
+        <div class="pkg-label">Recomendado</div>
+        <div class="pkg-name">Completo</div>
+        <div class="pkg-price"><sup>$</sup>2,980</div>
+        <div class="pkg-desc">Sitio completo con menú digital, buen diseño y ayuda para redactar los textos.</div>
+        <ul>
+          <li>Hasta 6 páginas a la medida</li>
+          <li>Menú digital con fotos</li>
+          <li>Animaciones y diseño premium</li>
+          <li>Te ayudo a escribir los textos</li>
+          <li>Optimización de tus fotos</li>
+          <li>Sección de galería y ubicación</li>
+          <li>3 rondas de ajustes</li>
+          <li>Entrega en 10 días hábiles</li>
+        </ul>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-label">Todo Incluido</div>
+        <div class="pkg-name">Premium</div>
+        <div class="pkg-price"><sup>$</sup>4,300</div>
+        <div class="pkg-desc">Todo lo del paquete Completo, más SEO para que te encuentren fácil en Google.</div>
+        <ul>
+          <li>Todo lo del paquete Completo</li>
+          <li>Configuración para salir en Google</li>
+          <li>Estadísticas de visitas (Google Analytics)</li>
+          <li>Enlace para reservaciones</li>
+          <li>Sitio optimizado para cargar rápido</li>
+          <li>Aviso de privacidad</li>
+          <li>5 rondas de ajustes</li>
+          <li>Entrega en 15 días hábiles</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAINTENANCE -->
+  <div class="maintenance">
+    <div class="section-label">Cuidado Continuo</div>
+    <h2>Planes de Hosting y Mantenimiento</h2>
+
+    <table class="maint-table">
+      <thead>
+        <tr>
+          <th>Plan</th>
+          <th>Qué incluye</th>
+          <th style="text-align:right">/ Mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hosting Básico</strong><small>Solo hospedaje</small></td>
+          <td><small>Tu sitio siempre en línea, certificado de seguridad (SSL), monitoreo</small></td>
+          <td>$70 – $100</td>
+        </tr>
+        <tr>
+          <td><strong>Cuidado Estándar</strong><small>El más común</small></td>
+          <td><small>Hosting + 2-3 cambios al mes (menú, horarios, fotos) + monitoreo</small></td>
+          <td>$180 – $280</td>
+        </tr>
+        <tr>
+          <td><strong>Cuidado Completo</strong><small>Recomendado</small></td>
+          <td><small>Todo lo Estándar + revisiones de seguridad y respaldos automáticos</small></td>
+          <td>$360 – $500</td>
+        </tr>
+        <tr>
+          <td><strong>Cuidado Premium</strong><small>Servicio total</small></td>
+          <td><small>Todo lo Completo + reporte mensual de visitas, soporte prioritario, 1 refresh de diseño al trimestre</small></td>
+          <td>$600 – $840</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="recurring-note">Planes anuales tienen 10% de descuento. Todos los clientes con mantenimiento reciben respuesta prioritaria en menos de 24 horas.</p>
+  </div>
+
+  <!-- ADD-ONS -->
+  <div class="addons">
+    <div class="section-label">Extras Opcionales</div>
+    <h2>Mejora tu proyecto</h2>
+    <div class="addons-grid">
+      <div class="addon"><span>Versión en inglés del sitio</span><strong>+$360</strong></div>
+      <div class="addon"><span>Página extra (fuera del paquete)</span><strong>+$240</strong></div>
+      <div class="addon"><span>Sección de blog o promociones</span><strong>+$300</strong></div>
+      <div class="addon"><span>Sistema de reservaciones en línea</span><strong>+$280</strong></div>
+      <div class="addon"><span>Diseño de logo</span><strong>+$440</strong></div>
+      <div class="addon"><span>Guía de marca (colores y tipografía)</span><strong>+$520</strong></div>
+      <div class="addon"><span>SEO completo para Google</span><strong>+$400</strong></div>
+      <div class="addon"><span>Primer mes de mantenimiento gratis</span><strong>+$0</strong></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-copy">
+      Todos los proyectos inician con una llamada gratuita de 30 minutos.<br>
+      Se requiere el 50% de anticipo para reservar tu fecha de inicio.<br>
+      El saldo restante se paga cuando el sitio esté listo, antes de publicarlo.<br><br>
+      📧 <a href="mailto:paoloslvc@gmail.com">paoloslvc@gmail.com</a> &nbsp;·&nbsp;
+      📱 <a href="https://wa.me/522223592880">+52 222 359 2880</a><br>
+      Precios sujetos a cambio. Cotizaciones personalizadas para proyectos más grandes.
+    </div>
+    <div class="footer-cta">
+      <p>¿Listo para empezar?</p>
+      <a class="cta-link" href="https://wa.me/522223592880">Escríbeme por WhatsApp</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
